@@ -5,6 +5,7 @@ vendor.sensors.als_correction.grabrect=666 0 794 104
 bluetooth.device.default_name=OnePlus Nord CE3 5G
 
 # Graphics
+ro.surface_flinger.set_display_power_timer_ms=1000
 ro.surface_flinger.set_idle_timer_ms=4000
 ro.surface_flinger.set_touch_timer_ms=4000
 ro.surface_flinger.uclamp.min=150
