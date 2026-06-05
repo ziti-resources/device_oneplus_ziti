@@ -30,3 +30,16 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=CPH2569 \
     SystemDevice=OP5953L1 \
     SystemName=CPH2569
+
+# LunarisAOSP build flags
+$(call inherit-product, vendor/lunaris-priv/keys/keys.mk)
+TARGET_BOOT_ANIMATION_RES:= 1080
+TARGET_ENABLE_BLUR := true
+TARGET_CUSTOM_UDFPS := true
+WITH_PIXEL_LAUNCHER := true
+TARGET_USE_MAPS := false
+TARGET_USE_FILES := true
+TARGET_USE_GPHOTOS := true
+TARGET_USE_WALLPAPERS := true
+USE_DEFAULT_VULKAN := true
+TARGET_NEEDS_VULKAN_MEDIA_FIX := true
