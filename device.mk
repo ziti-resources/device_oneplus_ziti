@@ -81,6 +81,9 @@ $(call inherit-product-if-exists, vendor/oplus/camera/opluscamera.mk)
 PRODUCT_PACKAGES += \
     vendor.lineage.oplus_als.service
 
+# Sign
+$(call inherit-product, vendor/lunaris-priv/keys/keys.mk)
+
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
