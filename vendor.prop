@@ -1,5 +1,5 @@
 # ALS
-vendor.sensors.als_correction.grabrect=666 0 794 104
+vendor.sensors.als_correction.grabrect=770 29 811 70
 
 # Bluetooth
 bluetooth.device.default_name=OnePlus Nord CE3 5G
