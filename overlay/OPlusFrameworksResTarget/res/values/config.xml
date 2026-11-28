@@ -16,8 +16,9 @@
          the screen brightness is recalculated. See the config_ambientThresholdLevels
          description for how the constraint value is chosen. -->
     <integer-array name="config_ambientBrighteningThresholds">
-        <item>600</item>
-        <item>300</item>
+        <item>250</item>
+        <item>180</item>
+        <item>150</item>
     </integer-array>
 
     <!-- Array of hysteresis constraint values for darkening, represented as tenths of a
@@ -27,16 +28,17 @@
          the screen brightness is recalculated. See the config_ambientThresholdLevels
          description for how the constraint value is chosen. -->
     <integer-array name="config_ambientDarkeningThresholds">
-        <item>600</item>
         <item>300</item>
+        <item>220</item>
+        <item>200</item>
     </integer-array>
 
-    <!-- Array of screen brightness threshold values. This is used for determining hysteresis
+    <!-- Array of ambient light threshold values. This is used for determining hysteresis
          constraint values by calculating the index to use for lookup and then setting the
          constraint value to the corresponding value of the array. The new brightening hysteresis
-         constraint value is the n-th element of config_screenBrighteningThresholds, and the new
+         constraint value is the n-th element of config_ambientBrighteningThresholds, and the new
          darkening hysteresis constraint value is the n-th element of
-         config_screenDarkeningThresholds.
+         config_ambientDarkeningThresholds.
          The (zero-based) index is calculated as follows: (MAX is the largest index of the array)
          condition                       calculated index
          value < level[0]                0
@@ -44,6 +46,7 @@
          level[MAX] <= value             MAX+1 -->
     <integer-array name="config_ambientThresholdLevels">
         <item>10</item>
+        <item>1000</item>
     </integer-array>
 
     <!-- Array of hysteresis constraint values for brightening, represented as tenths of a
@@ -62,11 +65,11 @@
          screenBrightness * (1.0f - CONSTRAINT_VALUE). When the new screen brightness is lower than
          this threshold, it is applied. See the config_screenThresholdLevels description for how
          the constraint value is chosen. -->
-    <array name="config_screenDarkeningThresholds">
+    <integer-array name="config_screenDarkeningThresholds">
         <item>0</item>
-    </array>
+    </integer-array>
 
-    <!-- Array of light sensor lux values to define our levels for auto backlight brightness support.
+     <!-- Array of light sensor lux values to define our levels for auto backlight brightness support.
          The N entries of this array define N + 1 control points as follows:
          (1-based arrays)
 
@@ -87,47 +90,30 @@
 
          Must be overridden in platform specific overlays -->
     <integer-array name="config_autoBrightnessLevels">
+        <item>1</item>
         <item>2</item>
         <item>4</item>
-        <item>6</item>
         <item>8</item>
-        <item>10</item>
-        <item>15</item>
+        <item>12</item>
         <item>20</item>
-        <item>25</item>
-        <item>30</item>
-        <item>40</item>
-        <item>60</item>
-        <item>95</item>
-        <item>100</item>
-        <item>200</item>
-        <item>300</item>
-        <item>400</item>
-        <item>500</item>
-        <item>600</item>
-        <item>700</item>
-        <item>800</item>
-        <item>900</item>
-        <item>1000</item>
-        <item>1100</item>
-        <item>1200</item>
-        <item>1300</item>
-        <item>1400</item>
-        <item>1500</item>
-        <item>1600</item>
-        <item>1700</item>
-        <item>1800</item>
-        <item>1900</item>
-        <item>2000</item>
-        <item>2500</item>
-        <item>3000</item>
-        <item>3500</item>
-        <item>4000</item>
+        <item>33</item>
+        <item>55</item>
+        <item>90</item>
+        <item>148</item>
+        <item>245</item>
+        <item>403</item>
+        <item>665</item>
+        <item>1097</item>
+        <item>1808</item>
+        <item>2981</item>
         <item>5000</item>
-        <item>6000</item>
-        <item>10000</item>
+        <item>8600</item>
+        <item>9000</item>
+        <item>15000</item>
+        <item>30000</item>
+        <item>50000</item>
+        <item>80000</item>
     </integer-array>
-
 
     <!-- Array of desired screen brightness in nits corresponding to the lux values
          in the config_autoBrightnessLevels array. As with config_screenBrightnessMinimumNits and
@@ -144,61 +130,45 @@
          overridden in platform specific overlays -->
     <array name="config_autoBrightnessDisplayValuesNits">
         <item>2.5</item>
-        <item>7.5</item>
-        <item>13.0</item>
-        <item>18.0</item>
-        <item>25.0</item>
-        <item>30.0</item>
-        <item>38.0</item>
-        <item>45.0</item>
-        <item>50.0</item>
-        <item>55.0</item>
-        <item>60.0</item>
-        <item>70.0</item>
-        <item>79.0</item>
+        <item>6.0</item>
+        <item>10.0</item>
+        <item>16.0</item>
+        <item>22.0</item>
+        <item>27.0</item>
+        <item>34.0</item>
+        <item>42.0</item>
+        <item>52.0</item>
+        <item>65.0</item>
         <item>82.0</item>
-        <item>90.0</item>
-        <item>98.0</item>
-        <item>106.0</item>
-        <item>113.0</item>
-        <item>121.0</item>
-        <item>129.0</item>
-        <item>137.0</item>
-        <item>144.0</item>
-        <item>152.0</item>
-        <item>160.0</item>
-        <item>168.0</item>
-        <item>177.0</item>
-        <item>185.0</item>
-        <item>194.0</item>
-        <item>203.0</item>
-        <item>212.0</item>
-        <item>222.0</item>
+        <item>105.0</item>
+        <item>136.0</item>
+        <item>178.0</item>
         <item>232.0</item>
-        <item>243.0</item>
-        <item>280.0</item>
-        <item>317.0</item>
-        <item>353.0</item>
-        <item>391.0</item>
-        <item>408.0</item>
-        <item>435.0</item>
+        <item>302.0</item>
+        <item>388.0</item>
+        <item>465.0</item>
         <item>500.0</item>
+        <item>510.0</item>
+        <item>620.0</item>
+        <item>740.0</item>
+        <item>850.0</item>
+        <item>950.0</item>
     </array>
 
     <!-- Screen brightness used to dim the screen when the user activity
          timeout expires.  May be less than the minimum allowed brightness setting
          that can be set by the user. -->
-    <item type="dimen" name="config_screenBrightnessDimFloat">0.00097680097</item>
+    <item type="dimen" name="config_screenBrightnessDimFloat">0.02</item>
 
     <!-- Default screen brightness setting set.
          -2 is invalid so setting will resort to int value specified above.
          Must be in the range specified by minimum and maximum. -->
-    <item type="dimen" name="config_screenBrightnessSettingDefaultFloat">0.24981684981</item>
+    <item type="dimen" name="config_screenBrightnessSettingDefaultFloat">0.34</item>
 
     <!-- Screen brightness used to dim the screen while dozing in a very low power state.
          May be less than the minimum allowed brightness setting
          that can be set by the user. -->
-    <item type="dimen" name="config_screenBrightnessDozeFloat">0.00097680097</item>
+    <item type="dimen" name="config_screenBrightnessDozeFloat">0.058</item>
 
     <!-- Maximum screen brightness allowed by the power manager.
          -2 is invalid so setting will resort to int value specified above.
@@ -210,15 +180,15 @@
          -2 is invalid so setting will resort to int value specified above.
          Set this to 0.0 to allow screen to go to minimal brightness.
          The user is forbidden from setting the brightness below this level. -->
-    <item type="dimen" name="config_screenBrightnessSettingMinimumFloat">0.00097680097</item>
+    <item type="dimen" name="config_screenBrightnessSettingMinimumFloat">0.0009768</item>
 
     <!-- Stability requirements in milliseconds for accepting a new brightness level.  This is used
          for debouncing the light sensor.  Different constants are used to debounce the light sensor
          when adapting to brighter or darker environments.  This parameter controls how quickly
          brightness changes occur in response to an observed change in light level that exceeds the
          hysteresis threshold. -->
-    <integer name="config_autoBrightnessBrighteningLightDebounce">1000</integer>
-    <integer name="config_autoBrightnessDarkeningLightDebounce">2000</integer>
+    <integer name="config_autoBrightnessBrighteningLightDebounce">1500</integer>
+    <integer name="config_autoBrightnessDarkeningLightDebounce">3000</integer>
 
     <!-- Amount of time it takes for the light sensor to warm up in milliseconds.
          For this time after the screen turns on, the Power Manager
